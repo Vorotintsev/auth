@@ -1,0 +1,36 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sia</title>
+    <link rel="stylesheet" href="{% static './css/style.css' %}">
+</head>
+
+<body>
+    <header class="header container">
+        <a class="logo" href="#">SIA</a>
+        <nav class="nav-items">
+            {% if user.is_authenticated %}
+            <a class="nav-item" href="{% url 'logout_view' %}">Logout</a>
+            {% else %}
+            <a class="nav-item" href="{% url 'register_view' %}">Sign Up</a>
+            <a class="nav-item" href="{% url 'login_view' %}">Sign in</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="content container">
+    {% block content %}
+    {% endblock %}
+    </main>
+ 
+
+    <!-- <footer class="footer">
+        &copy; 2025, my app
+    </footer> -->
+</body>
+
+</html>

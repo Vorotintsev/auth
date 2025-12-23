@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="post-page">
+        <div class="sidebar">
+            <h1 class="home-title">Hello, {{user.username}}</h1>
+            <a class="create-btn" href="{% url 'create_post_view' %}">Create post</a>
+        </div>
+
+        <div class="posts-feed">
+            {% for post in posts %}
+            <div class="posts-content">
+                <p class="post-author">@{{post.user.username}}</p>
+                <h4>{{post.title}}</h4>
+                <p class="post-text">{{post.content}}</p>
+                <p class="post-date">{{post.created_at|date:"d M Y, H:i"}}</p>
+                
+                {% if user.is_authenticated and user.username == post.user.username %}
+                <div class="post-actions">
+                    <a href="{% url 'update_post_view' pk=post.pk %}" class="btn-edit">Edit Post</a>
+                    <a href="{% url 'delete_post_view' pk=post.pk %}" class="btn-delete">Delete Post</a>
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+                <p>No posts yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
